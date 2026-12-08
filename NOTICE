@@ -1,0 +1,13 @@
+JWebMP jq-layout
+Copyright (c) JWebMP contributors
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This plugin declares the following third-party libraries as npm dependencies. They are
+downloaded by the application build and are not redistributed in this artifact; each remains
+under its own licence.
+
+  layout-jquery3 - MIT OR GPL-3.0-or-later - https://gedmarc.github.io/layout/
+
+Licence of the following libraries must be confirmed or obtained separately before use:
+  layout-jquery3 (MIT OR GPL-3.0-or-later)
