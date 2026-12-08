@@ -69,10 +69,12 @@ public class JQLayoutAddPinButtonFeature
 	@Override
 	public void assignFunctionsToComponent()
 	{
-		String openDivFunction = divToOpen.getLayout()
-		                                  .getVariableID() + ".addPinBtn('#" + getComponent().asBase().getID() + "','" + divToOpen.getArea()
-		                                                                                                                 .toString()
-		                                                                                                                 .toLowerCase() + "');" + getNewLine();
-		addQuery(openDivFunction);
+		// layout-jquery3 2.x has no add*Btn methods: custom buttons are bound with bindButton(selector, action, pane)
+		String bindFunction = divToOpen.getLayout()
+		                               .getVariableID() + ".bindButton('#" + getComponent().asBase()
+		                                                                                    .getID() + "','pin','" + divToOpen.getArea()
+		                                                                                                                             .toString()
+		                                                                                                                             .toLowerCase() + "');" + getNewLine();
+		addQuery(bindFunction);
 	}
 }

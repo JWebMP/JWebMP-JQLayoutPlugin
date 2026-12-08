@@ -49,7 +49,7 @@ public enum JQLayoutArea
 	/**
 	 * The area class
 	 */
-	private JQLayoutCSSThemeBlockNames areaClass;
+	private final JQLayoutCSSThemeBlockNames areaClass;
 
 	/**
 	 * Constructs a new Layout Area
@@ -69,16 +69,6 @@ public enum JQLayoutArea
 	public JQLayoutCSSThemeBlockNames getAreaClass()
 	{
 		return areaClass;
-	}
-
-	/**
-	 * Sets the class
-	 *
-	 * @param areaClass
-	 */
-	public void setAreaClass(JQLayoutCSSThemeBlockNames areaClass)
-	{
-		this.areaClass = areaClass;
 	}
 
 	/**

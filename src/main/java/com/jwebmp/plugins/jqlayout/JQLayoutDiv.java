@@ -106,24 +106,19 @@ public class JQLayoutDiv<J extends JQLayoutDiv<J>>
 		setArea(area);
 	}
 
+	/**
+	 * Places the headers before, and the footers after, the pane content the first time the pane is initialised
+	 */
 	@Override
-	@SuppressWarnings("unchecked")
-	public void init()
+	protected void init()
 	{
-		if (!isInitialized() && !getHeaders().isEmpty())
+		if (!isInitialized())
 		{
-			for (int i = 0, j = 0; i < getHeaders().size(); i++, j++)
+			int position = 0;
+			for (JQLayoutHeaderDiv<?> header : getHeaders())
 			{
-				JQLayoutHeaderDiv<?> get = getHeaders().get(i);
-				List list = new ArrayList(getChildren());
-				list.add(j, get);
-				setChildren(new LinkedHashSet<>(list));
-				get.init();
-				get.preConfigure();
+				add(position++, header);
 			}
-		}
-		if (!isInitialized() && !getFooters().isEmpty())
-		{
 			for (JQLayoutFooterDiv<?> footer : getFooters())
 			{
 				add(footer);
@@ -177,7 +172,7 @@ public class JQLayoutDiv<J extends JQLayoutDiv<J>>
 		this.footers = footers;
 		if (footers != null)
 		{
-			footers.forEach(next -> next.addClass(JQLayoutCSSThemeBlockNames.UI_Layout_Header));
+			footers.forEach(next -> next.addClass(JQLayoutCSSThemeBlockNames.UI_Layout_Footer));
 		}
 		return (J) this;
 	}

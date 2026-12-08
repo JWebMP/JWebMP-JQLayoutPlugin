@@ -30,8 +30,8 @@ import com.jwebmp.plugins.jqlayout.events.*;
 import com.jwebmp.plugins.jqlayout.interfaces.IJQLayout;
 import jakarta.validation.constraints.NotNull;
 
-import static com.guicedee.services.jsonrepresentation.json.StaticStrings.CHAR_DASH;
-import static com.guicedee.services.jsonrepresentation.json.StaticStrings.CHAR_UNDERSCORE;
+import static com.guicedee.modules.services.jsonrepresentation.json.StaticStrings.CHAR_DASH;
+import static com.guicedee.modules.services.jsonrepresentation.json.StaticStrings.CHAR_UNDERSCORE;
 
 /**
  * Another name for the JQuery UI Layout
@@ -245,7 +245,10 @@ public class BorderLayout<J extends BorderLayout<J>>
 	@NotNull
 	public J setNorth(JQLayoutDiv<?> northDiv)
 	{
-		remove(north);
+		if (north != null)
+		{
+			remove(north);
+		}
 		north = northDiv;
 		return (J) this;
 	}
@@ -278,7 +281,7 @@ public class BorderLayout<J extends BorderLayout<J>>
 	@NotNull
 	public J setWest(JQLayoutDiv<?> westDiv)
 	{
-		if (getComponent() != null)
+		if (west != null)
 		{
 			remove(west);
 		}
@@ -314,7 +317,7 @@ public class BorderLayout<J extends BorderLayout<J>>
 	@NotNull
 	public J setSouth(JQLayoutDiv<?> southDiv)
 	{
-		if (getComponent() != null)
+		if (south != null)
 		{
 			remove(south);
 		}
@@ -350,7 +353,7 @@ public class BorderLayout<J extends BorderLayout<J>>
 	@SuppressWarnings("unchecked")
 	public J setEast(JQLayoutDiv<?> eastDiv)
 	{
-		if (getComponent() != null)
+		if (east != null)
 		{
 			remove(east);
 		}

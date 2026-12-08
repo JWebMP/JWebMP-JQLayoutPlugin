@@ -113,15 +113,18 @@ public class JQLayoutDefaultOptions<J extends JQLayoutDefaultOptions<J>>
 	/**
 	 * The pane sizing and spacing
 	 */
-	private Integer size;
+	@JsonRawValue
+	private String size;
 	/**
 	 * The pane sizing and spacing
 	 */
-	private Integer minSize;
+	@JsonRawValue
+	private String minSize;
 	/**
 	 * The pane sizing and spacing
 	 */
-	private Integer maxSize;
+	@JsonRawValue
+	private String maxSize;
 	/**
 	 * The pane sizing and spacing
 	 */
@@ -146,9 +149,25 @@ public class JQLayoutDefaultOptions<J extends JQLayoutDefaultOptions<J>>
 	 */
 	private Cursors sliderCursor;
 	/**
-	 * Whether or not iframes mask on resize
+	 * Whether or not the pane contents (iframes) are masked while dragging
 	 */
-	private Boolean maskIframesOnResize;
+	private Boolean maskContents;
+	/**
+	 * Whether or not objects are masked while resizing
+	 */
+	private Boolean maskObjects;
+	/**
+	 * Applies the library's demonstration styling to the pane
+	 */
+	private Boolean applyDemoStyles;
+	/**
+	 * The minimum width of the center pane
+	 */
+	private Integer minWidth;
+	/**
+	 * The minimum height of the center pane
+	 */
+	private Integer minHeight;
 	/**
 	 * Slide trigger open
 	 */
@@ -263,7 +282,7 @@ public class JQLayoutDefaultOptions<J extends JQLayoutDefaultOptions<J>>
 	@JsonIgnore
 	private JQLayoutDiv<?> layoutDiv;
 	@JsonRawValue
-	@JsonProperty(value = "onresizeall_end")
+	@JsonProperty(value = "onresize_end")
 	private String onResize;
 
 	/**
@@ -424,31 +443,6 @@ public class JQLayoutDefaultOptions<J extends JQLayoutDefaultOptions<J>>
 	public J setShowOverflowOnHover(Boolean showOverflowOnHover)
 	{
 		this.showOverflowOnHover = showOverflowOnHover;
-		return (J) this;
-	}
-
-	/**
-	 * Scrolls to a bookmark This option handles of bookmarks that are passed on the URL of the page: http://www.site.com/page.html#myBookmark
-	 * <p>
-	 *
-	 * @return
-	 */
-	public Boolean isScrollToBookmarkOnLoad()
-	{
-		return scrollToBookmarkOnLoad;
-	}
-
-	/**
-	 * Scrolls to a bookmark This option handles of bookmarks that are passed on the URL of the page: http://www.site.com/page.html#myBookmark
-	 * <p>
-	 *
-	 * @param scrollToBookmarkOnLoad
-	 */
-	@SuppressWarnings("unchecked")
-	@NotNull
-	public J setScrollToBookmarkOnLoad(Boolean scrollToBookmarkOnLoad)
-	{
-		this.scrollToBookmarkOnLoad = scrollToBookmarkOnLoad;
 		return (J) this;
 	}
 
@@ -818,6 +812,16 @@ public class JQLayoutDefaultOptions<J extends JQLayoutDefaultOptions<J>>
 	 */
 	public Integer getSize()
 	{
+		return pixels(size);
+	}
+
+	/**
+	 * The size exactly as it is handed to the layout: a pixel count, a quoted percentage such as '"30%"' or '"auto"'
+	 *
+	 * @return the raw size expression, or null when unset
+	 */
+	public String getSizeExpression()
+	{
 		return size;
 	}
 
@@ -836,7 +840,32 @@ public class JQLayoutDefaultOptions<J extends JQLayoutDefaultOptions<J>>
 	@NotNull
 	public J setSize(Integer size)
 	{
-		this.size = size;
+		this.size = pixelExpression("size", size);
+		return (J) this;
+	}
+
+	/**
+	 * Sizes the pane as a percentage of the layout container, rendered as "NN%". Must be above 0 and at most 100.
+	 *
+	 * @param percent
+	 * 		the percentage of the container
+	 */
+	@SuppressWarnings("unchecked")
+	@NotNull
+	public J setSizePercent(int percent)
+	{
+		this.size = percentExpression("size", percent);
+		return (J) this;
+	}
+
+	/**
+	 * Sizes the pane to fit its content ("auto"), most useful for the north and south panes
+	 */
+	@SuppressWarnings("unchecked")
+	@NotNull
+	public J setSizeAuto()
+	{
+		this.size = "\"auto\"";
 		return (J) this;
 	}
 
@@ -851,7 +880,7 @@ public class JQLayoutDefaultOptions<J extends JQLayoutDefaultOptions<J>>
 	@NotNull
 	public Integer getMinSize()
 	{
-		return minSize;
+		return pixels(minSize);
 	}
 
 	/**
@@ -865,7 +894,21 @@ public class JQLayoutDefaultOptions<J extends JQLayoutDefaultOptions<J>>
 	@NotNull
 	public J setMinSize(Integer minSize)
 	{
-		this.minSize = minSize;
+		this.minSize = pixelExpression("minSize", minSize);
+		return (J) this;
+	}
+
+	/**
+	 * The minimum size as a percentage of the layout container. Must be above 0 and at most 100.
+	 *
+	 * @param percent
+	 * 		the percentage of the container
+	 */
+	@SuppressWarnings("unchecked")
+	@NotNull
+	public J setMinSizePercent(int percent)
+	{
+		this.minSize = percentExpression("minSize", percent);
 		return (J) this;
 	}
 
@@ -878,7 +921,7 @@ public class JQLayoutDefaultOptions<J extends JQLayoutDefaultOptions<J>>
 	@NotNull
 	public Integer getMaxSize()
 	{
-		return maxSize;
+		return pixels(maxSize);
 	}
 
 	/**
@@ -890,7 +933,21 @@ public class JQLayoutDefaultOptions<J extends JQLayoutDefaultOptions<J>>
 	@NotNull
 	public J setMaxSize(Integer maxSize)
 	{
-		this.maxSize = maxSize;
+		this.maxSize = pixelExpression("maxSize", maxSize);
+		return (J) this;
+	}
+
+	/**
+	 * The maximum size as a percentage of the layout container. Must be above 0 and at most 100.
+	 *
+	 * @param percent
+	 * 		the percentage of the container
+	 */
+	@SuppressWarnings("unchecked")
+	@NotNull
+	public J setMaxSizePercent(int percent)
+	{
+		this.maxSize = percentExpression("maxSize", percent);
 		return (J) this;
 	}
 
@@ -913,7 +970,7 @@ public class JQLayoutDefaultOptions<J extends JQLayoutDefaultOptions<J>>
 	@NotNull
 	public J setSpacingClosed(Integer spacingClosed)
 	{
-		this.spacingClosed = spacingClosed;
+		this.spacingClosed = requireNotNegative("spacing_closed", spacingClosed);
 		return (J) this;
 	}
 
@@ -936,7 +993,7 @@ public class JQLayoutDefaultOptions<J extends JQLayoutDefaultOptions<J>>
 	@NotNull
 	public J setSpacingOpen(Integer spacingOpen)
 	{
-		this.spacingOpen = spacingOpen;
+		this.spacingOpen = requireNotNegative("spacing_open", spacingOpen);
 		return (J) this;
 	}
 
@@ -1006,6 +1063,10 @@ public class JQLayoutDefaultOptions<J extends JQLayoutDefaultOptions<J>>
 	@NotNull
 	public J setResizerDragOpacity(Double resizerDragOpacity)
 	{
+		if (resizerDragOpacity != null && (resizerDragOpacity.isNaN() || resizerDragOpacity < 0 || resizerDragOpacity > 1))
+		{
+			throw new IllegalArgumentException("resizerDragOpacity must be between 0 and 1 but was " + resizerDragOpacity);
+		}
 		this.resizerDragOpacity = resizerDragOpacity;
 		return (J) this;
 	}
@@ -1038,33 +1099,159 @@ public class JQLayoutDefaultOptions<J extends JQLayoutDefaultOptions<J>>
 	}
 
 	/**
-	 * maskIframesOnResize = true (true, false, jQuery Selector string)
+	 * maskContents = false (true, false)
 	 * <p>
-	 * When enabled, layout will 'mask' iframes on the page when the resizer-bar is 'dragged' to resize a pane. This solved problems related to dragging an element over an iframe.
-	 * <p>
-	 * If desired, you can mask only specific iframes and/or only when specific panes are resized
+	 * When enabled, layout will mask the pane contents (iframes in particular) while the resizer-bar is 'dragged'. This solves
+	 * problems related to dragging an element over an iframe. Replaces the 1.x option maskIframesOnResize.
 	 *
 	 * @return
 	 */
-	public Boolean isMaskIframesOnResize()
+	public Boolean isMaskContents()
 	{
-		return maskIframesOnResize;
+		return maskContents;
 	}
 
 	/**
-	 * maskIframesOnResize = true (true, false, jQuery Selector string)
+	 * maskContents = false (true, false)
 	 * <p>
-	 * When enabled, layout will 'mask' iframes on the page when the resizer-bar is 'dragged' to resize a pane. This solved problems related to dragging an element over an iframe.
-	 * <p>
-	 * If desired, you can mask only specific iframes and/or only when specific panes are resized
+	 * When enabled, layout will mask the pane contents (iframes in particular) while the resizer-bar is 'dragged'. This solves
+	 * problems related to dragging an element over an iframe. Replaces the 1.x option maskIframesOnResize.
 	 *
-	 * @param maskIframesOnResize
+	 * @param maskContents
 	 */
+	@SuppressWarnings("unchecked")
+	@NotNull
+	public J setMaskContents(Boolean maskContents)
+	{
+		this.maskContents = maskContents;
+		return (J) this;
+	}
+
+	/**
+	 * @return the legacy name of {@link #isMaskContents()}
+	 *
+	 * @deprecated layout 2.0 removed the 1.x option name, use {@link #isMaskContents()}
+	 */
+	@Deprecated
+	public Boolean isMaskIframesOnResize()
+	{
+		return maskContents;
+	}
+
+	/**
+	 * @param maskIframesOnResize
+	 * 		the value for maskContents
+	 *
+	 * @deprecated layout 2.0 removed the 1.x option name, use {@link #setMaskContents(Boolean)}
+	 */
+	@Deprecated
 	@SuppressWarnings("unchecked")
 	@NotNull
 	public J setMaskIframesOnResize(Boolean maskIframesOnResize)
 	{
-		this.maskIframesOnResize = maskIframesOnResize;
+		this.maskContents = maskIframesOnResize;
+		return (J) this;
+	}
+
+	/**
+	 * maskObjects = false (true, false)
+	 * <p>
+	 * Adds an overlay over or inside the pane while it is being resized
+	 *
+	 * @return
+	 */
+	public Boolean isMaskObjects()
+	{
+		return maskObjects;
+	}
+
+	/**
+	 * maskObjects = false (true, false)
+	 * <p>
+	 * Adds an overlay over or inside the pane while it is being resized
+	 *
+	 * @param maskObjects
+	 */
+	@SuppressWarnings("unchecked")
+	@NotNull
+	public J setMaskObjects(Boolean maskObjects)
+	{
+		this.maskObjects = maskObjects;
+		return (J) this;
+	}
+
+	/**
+	 * applyDemoStyles = false (true, false)
+	 * <p>
+	 * Applies the library's demonstration background and border styling to the pane. Called applyDefaultStyles in 1.x.
+	 *
+	 * @return
+	 */
+	public Boolean isApplyDemoStyles()
+	{
+		return applyDemoStyles;
+	}
+
+	/**
+	 * applyDemoStyles = false (true, false)
+	 * <p>
+	 * Applies the library's demonstration background and border styling to the pane. Called applyDefaultStyles in 1.x.
+	 *
+	 * @param applyDemoStyles
+	 */
+	@SuppressWarnings("unchecked")
+	@NotNull
+	public J setApplyDemoStyles(Boolean applyDemoStyles)
+	{
+		this.applyDemoStyles = applyDemoStyles;
+		return (J) this;
+	}
+
+	/**
+	 * minWidth, a center pane option. The center pane is never smaller than this.
+	 *
+	 * @return
+	 */
+	public Integer getMinWidth()
+	{
+		return minWidth;
+	}
+
+	/**
+	 * minWidth, a center pane option. The center pane is never smaller than this.
+	 *
+	 * @param minWidth
+	 * 		pixels, not negative
+	 */
+	@SuppressWarnings("unchecked")
+	@NotNull
+	public J setMinWidth(Integer minWidth)
+	{
+		this.minWidth = requireNotNegative("minWidth", minWidth);
+		return (J) this;
+	}
+
+	/**
+	 * minHeight, a center pane option. The center pane is never smaller than this.
+	 *
+	 * @return
+	 */
+	public Integer getMinHeight()
+	{
+		return minHeight;
+	}
+
+	/**
+	 * minHeight, a center pane option. The center pane is never smaller than this.
+	 *
+	 * @param minHeight
+	 * 		pixels, not negative
+	 */
+	@SuppressWarnings("unchecked")
+	@NotNull
+	public J setMinHeight(Integer minHeight)
+	{
+		this.minHeight = requireNotNegative("minHeight", minHeight);
 		return (J) this;
 	}
 
@@ -1837,7 +2024,72 @@ public class JQLayoutDefaultOptions<J extends JQLayoutDefaultOptions<J>>
 		return (J) this;
 	}
 
-	@JsonProperty("pane-selector")
+	/**
+	 * Checks the combination of the size options. Called when the layout script is rendered.
+	 *
+	 * @return this
+	 *
+	 * @throws IllegalArgumentException
+	 * 		when the minimum size is larger than the maximum size
+	 */
+	@SuppressWarnings("unchecked")
+	public J validate()
+	{
+		Integer min = pixels(minSize);
+		Integer max = pixels(maxSize);
+		if (min != null && max != null && max > 0 && min > max)
+		{
+			throw new IllegalArgumentException("Layout minSize (" + min + ") must not be greater than maxSize (" + max + ")");
+		}
+		Integer fixed = pixels(size);
+		if (fixed != null && max != null && max > 0 && fixed > max)
+		{
+			throw new IllegalArgumentException("Layout size (" + fixed + ") must not be greater than maxSize (" + max + ")");
+		}
+		if (fixed != null && min != null && fixed < min)
+		{
+			throw new IllegalArgumentException("Layout size (" + fixed + ") must not be smaller than minSize (" + min + ")");
+		}
+		return (J) this;
+	}
+
+	private static Integer pixels(String expression)
+	{
+		if (expression == null || expression.startsWith("\""))
+		{
+			return null;
+		}
+		return Integer.valueOf(expression);
+	}
+
+	private static String pixelExpression(String option, Integer pixels)
+	{
+		if (pixels == null)
+		{
+			return null;
+		}
+		return String.valueOf(requireNotNegative(option, pixels));
+	}
+
+	private static String percentExpression(String option, int percent)
+	{
+		if (percent <= 0 || percent > 100)
+		{
+			throw new IllegalArgumentException("Layout " + option + " percentage must be above 0 and at most 100 but was " + percent);
+		}
+		return "\"" + percent + "%\"";
+	}
+
+	private static Integer requireNotNegative(String option, Integer value)
+	{
+		if (value != null && value < 0)
+		{
+			throw new IllegalArgumentException("Layout " + option + " must not be negative but was " + value);
+		}
+		return value;
+	}
+
+	@JsonProperty("paneSelector")
 	@SuppressWarnings("unused")
 	private String renderPaneSelector()
 	{
@@ -1848,7 +2100,7 @@ public class JQLayoutDefaultOptions<J extends JQLayoutDefaultOptions<J>>
 		return null;
 	}
 
-	@JsonProperty("content-selector")
+	@JsonProperty("contentSelector")
 	@SuppressWarnings("unused")
 	private String renderContentSelector()
 	{
@@ -1859,7 +2111,7 @@ public class JQLayoutDefaultOptions<J extends JQLayoutDefaultOptions<J>>
 		return null;
 	}
 
-	@JsonProperty("content-ignore-selector")
+	@JsonProperty("contentIgnoreSelector")
 	@SuppressWarnings("unused")
 	private String renderContentIgnoreSelector()
 	{

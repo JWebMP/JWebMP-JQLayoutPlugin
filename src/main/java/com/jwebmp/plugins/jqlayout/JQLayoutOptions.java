@@ -16,12 +16,16 @@
  */
 package com.jwebmp.plugins.jqlayout;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import com.jwebmp.core.htmlbuilder.javascript.JavaScriptPart;
 import com.jwebmp.plugins.jqlayout.options.JQLayoutDefaultOptions;
 
 import jakarta.validation.constraints.NotNull;
 
 /**
+ * The options of a layout (layout-jquery3 2.x): the layout wide settings, the settings shared by every pane and the settings
+ * of each of the five panes.
+ *
  * @author GedMarc
  * @version 1.0
  * @since 29 Aug 2015
@@ -34,8 +38,9 @@ public class JQLayoutOptions<J extends JQLayoutOptions<J>>
 	 */
 	private String name;
 	/**
-	 * The global defaults
+	 * The settings shared by every pane. The library calls this key {@code panes}; the 1.x name {@code defaults} was removed in 2.0.
 	 */
+	@JsonProperty("panes")
 	private JQLayoutDefaultOptions<?> defaults;
 	/**
 	 * The west entry
@@ -57,6 +62,26 @@ public class JQLayoutOptions<J extends JQLayoutOptions<J>>
 	 * The center entry
 	 */
 	private JQLayoutDefaultOptions<?> center;
+	/**
+	 * Scrolls to the bookmark in the page URL after the layout is created
+	 */
+	private Boolean scrollToBookmarkOnLoad;
+	/**
+	 * Resizes the layout with the browser window
+	 */
+	private Boolean resizeWithWindow;
+	/**
+	 * The delay, in milliseconds, before resizing with the window
+	 */
+	private Integer resizeWithWindowDelay;
+	/**
+	 * Shows the library's own error messages
+	 */
+	private Boolean showErrorMessages;
+	/**
+	 * Binds buttons carrying the ui-layout-button-[action]-[pane] classes when the layout is created
+	 */
+	private Boolean autoBindCustomButtons;
 
 	/**
 	 * A blank options canvas
@@ -103,8 +128,21 @@ public class JQLayoutOptions<J extends JQLayoutOptions<J>>
 		{
 			defaults = new JQLayoutDefaultOptions<>();
 		}
-		defaults.setOnResize("$.layout.callbacks.resizeJQuery");
 		return defaults;
+	}
+
+	/**
+	 * Sets the options shared by every pane
+	 *
+	 * @param defaults
+	 * 		the shared options
+	 */
+	@SuppressWarnings("unchecked")
+	@NotNull
+	public J setDefaults(JQLayoutDefaultOptions<?> defaults)
+	{
+		this.defaults = defaults;
+		return (J) this;
 	}
 
 	/**
@@ -129,9 +167,12 @@ public class JQLayoutOptions<J extends JQLayoutOptions<J>>
 	 *
 	 * @param west
 	 */
-	public void setWest(JQLayoutDefaultOptions<?> west)
+	@SuppressWarnings("unchecked")
+	@NotNull
+	public J setWest(JQLayoutDefaultOptions<?> west)
 	{
 		this.west = west;
+		return (J) this;
 	}
 
 	/**
@@ -140,6 +181,7 @@ public class JQLayoutOptions<J extends JQLayoutOptions<J>>
 	 *
 	 * @return
 	 */
+	@NotNull
 	public JQLayoutDefaultOptions<?> getNorth()
 	{
 		if (north == null)
@@ -155,9 +197,12 @@ public class JQLayoutOptions<J extends JQLayoutOptions<J>>
 	 *
 	 * @param north
 	 */
-	public void setNorth(JQLayoutDefaultOptions<?> north)
+	@SuppressWarnings("unchecked")
+	@NotNull
+	public J setNorth(JQLayoutDefaultOptions<?> north)
 	{
 		this.north = north;
+		return (J) this;
 	}
 
 	/**
@@ -166,6 +211,7 @@ public class JQLayoutOptions<J extends JQLayoutOptions<J>>
 	 *
 	 * @return
 	 */
+	@NotNull
 	public JQLayoutDefaultOptions<?> getEast()
 	{
 		if (east == null)
@@ -181,9 +227,12 @@ public class JQLayoutOptions<J extends JQLayoutOptions<J>>
 	 *
 	 * @param east
 	 */
-	public void setEast(JQLayoutDefaultOptions<?> east)
+	@SuppressWarnings("unchecked")
+	@NotNull
+	public J setEast(JQLayoutDefaultOptions<?> east)
 	{
 		this.east = east;
+		return (J) this;
 	}
 
 	/**
@@ -192,6 +241,7 @@ public class JQLayoutOptions<J extends JQLayoutOptions<J>>
 	 *
 	 * @return
 	 */
+	@NotNull
 	public JQLayoutDefaultOptions<?> getSouth()
 	{
 		if (south == null)
@@ -207,9 +257,12 @@ public class JQLayoutOptions<J extends JQLayoutOptions<J>>
 	 *
 	 * @param south
 	 */
-	public void setSouth(JQLayoutDefaultOptions<?> south)
+	@SuppressWarnings("unchecked")
+	@NotNull
+	public J setSouth(JQLayoutDefaultOptions<?> south)
 	{
 		this.south = south;
+		return (J) this;
 	}
 
 	/**
@@ -218,6 +271,7 @@ public class JQLayoutOptions<J extends JQLayoutOptions<J>>
 	 *
 	 * @return
 	 */
+	@NotNull
 	public JQLayoutDefaultOptions<?> getCenter()
 	{
 		if (center == null)
@@ -233,9 +287,161 @@ public class JQLayoutOptions<J extends JQLayoutOptions<J>>
 	 *
 	 * @param center
 	 */
-	public void setCenter(JQLayoutDefaultOptions<?> center)
+	@SuppressWarnings("unchecked")
+	@NotNull
+	public J setCenter(JQLayoutDefaultOptions<?> center)
 	{
 		this.center = center;
+		return (J) this;
 	}
 
+	/**
+	 * Scrolls to the bookmark in the page URL after the layout is created. This is a layout wide option, in 1.x it was
+	 * (wrongly) offered on the pane options.
+	 *
+	 * @return
+	 */
+	public Boolean isScrollToBookmarkOnLoad()
+	{
+		return scrollToBookmarkOnLoad;
+	}
+
+	/**
+	 * Scrolls to the bookmark in the page URL after the layout is created
+	 *
+	 * @param scrollToBookmarkOnLoad
+	 */
+	@SuppressWarnings("unchecked")
+	@NotNull
+	public J setScrollToBookmarkOnLoad(Boolean scrollToBookmarkOnLoad)
+	{
+		this.scrollToBookmarkOnLoad = scrollToBookmarkOnLoad;
+		return (J) this;
+	}
+
+	/**
+	 * Resizes the layout with the browser window (library default true)
+	 *
+	 * @return
+	 */
+	public Boolean isResizeWithWindow()
+	{
+		return resizeWithWindow;
+	}
+
+	/**
+	 * Resizes the layout with the browser window (library default true)
+	 *
+	 * @param resizeWithWindow
+	 */
+	@SuppressWarnings("unchecked")
+	@NotNull
+	public J setResizeWithWindow(Boolean resizeWithWindow)
+	{
+		this.resizeWithWindow = resizeWithWindow;
+		return (J) this;
+	}
+
+	/**
+	 * The delay in milliseconds before the layout resizes with the window (library default 200)
+	 *
+	 * @return
+	 */
+	public Integer getResizeWithWindowDelay()
+	{
+		return resizeWithWindowDelay;
+	}
+
+	/**
+	 * The delay in milliseconds before the layout resizes with the window (library default 200)
+	 *
+	 * @param resizeWithWindowDelay
+	 * 		not negative
+	 */
+	@SuppressWarnings("unchecked")
+	@NotNull
+	public J setResizeWithWindowDelay(Integer resizeWithWindowDelay)
+	{
+		if (resizeWithWindowDelay != null && resizeWithWindowDelay < 0)
+		{
+			throw new IllegalArgumentException("resizeWithWindowDelay must not be negative but was " + resizeWithWindowDelay);
+		}
+		this.resizeWithWindowDelay = resizeWithWindowDelay;
+		return (J) this;
+	}
+
+	/**
+	 * Shows the library's own error messages, for example a missing center pane (library default true)
+	 *
+	 * @return
+	 */
+	public Boolean isShowErrorMessages()
+	{
+		return showErrorMessages;
+	}
+
+	/**
+	 * Shows the library's own error messages (library default true)
+	 *
+	 * @param showErrorMessages
+	 */
+	@SuppressWarnings("unchecked")
+	@NotNull
+	public J setShowErrorMessages(Boolean showErrorMessages)
+	{
+		this.showErrorMessages = showErrorMessages;
+		return (J) this;
+	}
+
+	/**
+	 * Binds buttons carrying the ui-layout-button-[action]-[pane] classes when the layout is created (library default false)
+	 *
+	 * @return
+	 */
+	public Boolean isAutoBindCustomButtons()
+	{
+		return autoBindCustomButtons;
+	}
+
+	/**
+	 * Binds buttons carrying the ui-layout-button-[action]-[pane] classes when the layout is created
+	 *
+	 * @param autoBindCustomButtons
+	 */
+	@SuppressWarnings("unchecked")
+	@NotNull
+	public J setAutoBindCustomButtons(Boolean autoBindCustomButtons)
+	{
+		this.autoBindCustomButtons = autoBindCustomButtons;
+		return (J) this;
+	}
+
+	/**
+	 * Validates every pane that has been configured. Called when the layout script is rendered.
+	 *
+	 * @return this
+	 *
+	 * @throws IllegalArgumentException
+	 * 		when a pane has an inconsistent size, or when the center pane is given a size (only border panes are sized)
+	 */
+	@SuppressWarnings("unchecked")
+	public J validate()
+	{
+		for (JQLayoutDefaultOptions<?> pane : new JQLayoutDefaultOptions<?>[]{defaults, west, north, east, south})
+		{
+			if (pane != null)
+			{
+				pane.validate();
+			}
+		}
+		if (center != null)
+		{
+			center.validate();
+			if (center.getSizeExpression() != null || center.getMinSize() != null || center.getMaxSize() != null)
+			{
+				throw new IllegalArgumentException("The center pane takes up the remaining space and cannot be given a size, minSize or maxSize; use minWidth/minHeight");
+			}
+		}
+		return (J) this;
+	}
 }

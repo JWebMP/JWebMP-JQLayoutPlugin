@@ -27,34 +27,14 @@ import com.fasterxml.jackson.annotation.JsonValue;
  */
 public enum LayoutResponsiveSize
 {
-	/**
-	 * Extra large devices (large desktops, 1200px and up)
-	 */
 	ExtraLarge("xl", 1140),
-	/**
-	 * Large devices (desktops, 992px and up)
-	 */
 	Large("lg", 992),
-	/**
-	 * Medium devices (tablets, 768px and up)
-	 */
 	Medium("md", 768),
-	/**
-	 * Small devices (landscape phones, 544px and up)
-	 */
 	Small("sm", 576),
-	/**
-	 * Starting at the bottom
-	 */
 	XSmall("xs", 0);
 
-	private String name;
-	private Integer size;
-
-	LayoutResponsiveSize()
-	{
-
-	}
+	private final String name;
+	private final Integer size;
 
 	LayoutResponsiveSize(String name, Integer size)
 	{
@@ -62,24 +42,9 @@ public enum LayoutResponsiveSize
 		this.size = size;
 	}
 
-	/**
-	 * The actual pixel size setting
-	 *
-	 * @return
-	 */
 	public Integer getSize()
 	{
 		return size;
-	}
-
-	/**
-	 * The actual pixel size setting
-	 *
-	 * @param size
-	 */
-	public void setSize(Integer size)
-	{
-		this.size = size;
 	}
 
 	@Override
@@ -92,10 +57,5 @@ public enum LayoutResponsiveSize
 	public String getName()
 	{
 		return name;
-	}
-
-	public void setName(String name)
-	{
-		this.name = name;
 	}
 }
